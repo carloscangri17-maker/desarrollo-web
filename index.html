@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demo Contenido Dinámico - Taller</title>
+  <style>
+    :root{ --bg:#f7f8fb; --card:#ffffff; --accent:#1239ff; --muted:#6b7280; --gap:12px; }
+    body{font-family:system-ui,Segoe UI,Roboto,Arial,Helvetica; margin:16px;
+       background:var(--bg); color:#0f172a;}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px; 
+      margin-bottom:12px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    button{background:var(--accent);color:#fff;border:0;padding:8px 12px;border-radius:8px;
+      cursor:pointer;font-weight:600}
+    button.secondary{background:#e6edf9;color:var(--accent);font-weight:700;
+      border:1px solid rgba(18,57,255,.08)}
+    input[type="search"]{padding:8px 10px;border-radius:8px;border:1px solid #d1d5db;
+      min-width:200px}
+    .grid{display:flex;flex-wrap:wrap;gap:var(--gap);margin-top:12px}
+    .card{background:var(--card);border-radius:10px;padding:12px;
+      box-shadow:0 6px 18px rgba(15,23,42,.06);width:100%;max-width:420px}
+    .card .title{font-weight:700;margin-bottom:6px}
+    .card .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+    .actions{display:flex;gap:8px;align-items:center}
+    .btn-ghost{background:transparent;border:1px solid #e6e9ef;color:var(--accent);
+      padding:6px 10px;border-radius:8px;cursor:pointer}
+    .fav.active{color:#ff4757;font-weight:800}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    .pager{display:flex;gap:8px;align-items:center;margin-top:8px}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Contenido Web Dinámico — Taller</h1>
+    <div class="controls" role="toolbar" aria-label="Controles principales">
+      <button id="loadLocal">Cargar datos locales</button>
+      <button id="loadRemote" class="secondary">Cargar desde API (jsonplaceholder)</button>
+      <input id="search" type="search" placeholder="Buscar por título..." aria-label="Buscar">
+      <select id="sort">
+        <option value="none">Orden: Predeterminado</option>
+        <option value="asc">Título A→Z</option>
+        <option value="desc">Título Z→A</option>
+      </select>
+      <button id="clearFav" class="btn-ghost">Limpiar favoritos</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="list" class="grid" aria-live="polite"></section>
+
+    <div class="pager" id="pager" aria-label="Paginación" role="navigation">
+      <button id="prev" class="btn-ghost">Anterior</button>
+      <div id="pageInfo" style="min-width:120px;text-align:center"></div>
+      <button id="next" class="btn-ghost">Siguiente</button>
+    </div>
+  </main>
+
+  <footer>
+    <div>Material de práctica — JavaScript puro (vanilla). Favoritos guardados en <code>localStorage</code>.</div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
